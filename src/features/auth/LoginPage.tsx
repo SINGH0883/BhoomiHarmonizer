@@ -117,11 +117,6 @@ export const LoginPage: React.FC = () => {
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Public Portal</span>
         </button>
-
-        <div className="flex items-center gap-2 text-[11px] font-mono text-text-muted bg-surface px-3 py-1 rounded-[var(--radius-sm)] border border-border">
-          <Shield className="w-3.5 h-3.5 text-emerald-600" />
-          <span>National Single Sign-On (GIGW 3.0)</span>
-        </div>
       </div>
 
       {/* Center Form Card */}
