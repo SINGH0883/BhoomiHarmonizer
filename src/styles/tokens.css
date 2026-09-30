@@ -1,0 +1,98 @@
+:root {
+  /* Brand (GIGW Indian Govt Theme) */
+  --primary:        #14367A;
+  --primary-hover:  #0E2A60;
+  --primary-soft:   #E8EEF8;
+  --primary-fg:     #FFFFFF;
+
+  --accent:         var(--primary);
+  --accent-hover:   var(--primary-hover);
+  --accent-soft:    var(--primary-soft);
+  --accent-fg:      #FFFFFF;
+
+  --navy-deep:      #0A2247;
+  --saffron:        #FF9933;
+  --green:          #138808;
+  --chakra:         #000080;
+
+  /* Surfaces */
+  --bg:             #F4F6FA;
+  --surface:        #FFFFFF;
+  --surface-2:      #EDF1F7;
+  --border:         #CBD5E1;
+
+  /* Text */
+  --text:           #1A1A1A;
+  --text-muted:     #475569;
+  --link:           #0B4FA8;
+  --link-visited:   #5B2C83;
+
+  /* Focus */
+  --focus:          #F59E0B;
+  --ring:           0 0 0 3px var(--focus);
+
+  /* Status */
+  --ok:             #166534;
+  --ok-soft:        #DCFCE7;
+  --warn:           #92400E;
+  --warn-soft:      #FEF3C7;
+  --danger:         #B91C1C;
+  --danger-soft:    #FEE2E2;
+  --info:           #1D4ED8;
+  --info-soft:      #DBEAFE;
+
+  /* Shape and motion */
+  --radius-sm:      2px;
+  --radius:         4px;
+  --radius-lg:      8px;
+  --ease:           cubic-bezier(.2,.8,.2,1);
+  --dur:            150ms;
+  --fs:             16px;
+}
+
+html {
+  font-size: var(--fs);
+}
+
+html[data-fs="sm"] {
+  --fs: 14px;
+}
+
+html[data-fs="lg"] {
+  --fs: 18px;
+}
+
+/* GIGW high-contrast mode */
+:root[data-theme="contrast"], html[data-theme="contrast"] {
+  --bg:             #000000;
+  --surface:        #000000;
+  --surface-2:      #111111;
+  --border:         #FFFFFF;
+  --text:           #FFFFFF;
+  --text-muted:     #E5E5E5;
+  --primary:        #FFFF00;
+  --primary-hover:  #FFE600;
+  --primary-soft:   #1A1A00;
+  --primary-fg:     #000000;
+  --accent:         #FFFF00;
+  --accent-hover:   #FFE600;
+  --accent-soft:    #1A1A00;
+  --accent-fg:      #000000;
+  --navy-deep:      #000000;
+  --link:           #7DF9FF;
+  --link-visited:   #FFB3FF;
+  --focus:          #FFFFFF;
+  --ok:             #4ADE80;
+  --ok-soft:        #0F2A1A;
+  --warn:           #FBBF24;
+  --warn-soft:      #2E2208;
+  --danger:         #F87171;
+  --danger-soft:    #2E1010;
+  --info:           #60A5FA;
+  --info-soft:      #0E1E3A;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
