@@ -49,8 +49,10 @@ export const App: React.FC = () => {
         <Route path="/stats" element={<PublicStats />} />
         <Route path="/help" element={<PublicHelp />} />
         <Route path="/contact" element={<PublicContact />} />
-        <Route path="/login" element={<LoginPage />} />
       </Route>
+
+      {/* Standalone Login Route */}
+      <Route path="/login" element={<LoginPage />} />
 
       {/* 2. USER TAB (Zone 3 - Protected for role = user) */}
       <Route element={<RequireRole allow={['user', 'citizen']} />}>
