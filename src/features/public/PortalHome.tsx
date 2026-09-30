@@ -179,7 +179,7 @@ export const PortalHome: React.FC = () => {
           </div>
 
           <div
-            onClick={openLoginModal}
+            onClick={() => navigate('/login')}
             className="gov-card p-5 hover:border-accent cursor-pointer transition-all space-y-2 group bg-surface-2/40"
           >
             <div className="flex items-center justify-between">
@@ -197,7 +197,7 @@ export const PortalHome: React.FC = () => {
           </div>
 
           <div
-            onClick={openLoginModal}
+            onClick={() => navigate('/login')}
             className="gov-card p-5 hover:border-accent cursor-pointer transition-all space-y-2 group bg-surface-2/40"
           >
             <div className="flex items-center justify-between">
@@ -313,7 +313,7 @@ export const PortalHome: React.FC = () => {
             Sign in to access your personal Landowner Dashboard, view full evidence, and file correction petitions.
           </p>
         </div>
-        <Button variant="primary" onClick={openLoginModal} icon={<ArrowRight className="w-4 h-4" />}>
+        <Button variant="primary" onClick={() => navigate('/login')} icon={<ArrowRight className="w-4 h-4" />}>
           Landowner / Staff Sign In
         </Button>
       </div>

@@ -121,7 +121,7 @@ export const PublicParcelView: React.FC = () => {
             <Button
               variant="primary"
               size="sm"
-              onClick={openLoginModal}
+              onClick={() => navigate('/login')}
               icon={<LogIn className="w-3.5 h-3.5" />}
             >
               Sign In to Access Title

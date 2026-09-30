@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Play, Pause, ChevronRight, ChevronLeft, Home } from 'lucide-react';
+import { Play, Pause, ChevronRight, ChevronLeft, Home, Sparkles } from 'lucide-react';
 
 export const MenuBar: React.FC = () => {
   const navLinks = [
@@ -15,7 +15,7 @@ export const MenuBar: React.FC = () => {
   return (
     <nav
       aria-label="Public Navigation"
-      className="bg-[var(--primary)] text-white text-xs font-semibold h-11 flex items-center px-4 sm:px-6 shadow-sm overflow-x-auto"
+      className="bg-[var(--primary)] text-white text-xs font-semibold h-11 flex items-center px-4 sm:px-6 shadow-sm overflow-x-auto border-t border-white/10"
     >
       <div className="max-w-7xl w-full mx-auto flex items-center gap-1 sm:gap-2 whitespace-nowrap">
         {navLinks.map(link => (
@@ -24,10 +24,10 @@ export const MenuBar: React.FC = () => {
             to={link.to}
             end={link.to === '/'}
             className={({ isActive }) =>
-              `px-3.5 py-2 rounded-[var(--radius-sm)] transition-colors no-underline !text-white ${
+              `px-3.5 py-1.5 rounded-[var(--radius-sm)] transition-all no-underline !text-white flex items-center gap-1.5 ${
                 isActive
-                  ? 'bg-white/25 font-bold shadow-sm'
-                  : 'opacity-90 hover:opacity-100 hover:bg-white/15'
+                  ? 'bg-white/20 font-bold shadow-xs border border-white/25'
+                  : 'opacity-90 hover:opacity-100 hover:bg-white/10'
               }`
             }
           >
@@ -46,28 +46,28 @@ export const NewsTicker: React.FC = () => {
   const updates = [
     {
       category: 'SVAMITVA',
-      color: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800',
+      color: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
       title: 'SVAMITVA Mission: 1,420 new parcels successfully harmonized in Lucknow Zone-4.',
       date: 'Today',
       isNew: true,
     },
     {
       category: 'GIS UPDATE',
-      color: 'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800',
+      color: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-800',
       title: 'Public Land Record Search updated with 5cm high-resolution drone orthomosaics.',
       date: 'Yesterday',
       isNew: false,
     },
     {
       category: 'SURVEY',
-      color: 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-800',
+      color: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-800',
       title: 'Puducherry Ariyankuppam coastal boundary survey completed with CORS GNSS network.',
       date: '28 Sep',
       isNew: false,
     },
     {
       category: 'CITIZEN CAMP',
-      color: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800',
+      color: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-800',
       title: 'Special camp for citizen land title rectification & grievance redressal scheduled from 05 Oct 2026.',
       date: '27 Sep',
       isNew: true,
@@ -96,28 +96,28 @@ export const NewsTicker: React.FC = () => {
     <div
       role="region"
       aria-label="Latest Updates Ticker"
-      className="bg-gradient-to-r from-blue-50/70 via-surface to-amber-50/40 dark:from-slate-900 dark:via-surface dark:to-slate-900/60 border-b border-border py-1.5 px-4 sm:px-6 text-xs select-none shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]"
+      className="bg-surface-2 border-b border-border py-1.5 px-4 sm:px-6 text-xs select-none shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-3">
         {/* Left: Live Badge */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[var(--primary)] text-white text-[11px] font-bold tracking-wide shadow-xs">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[var(--radius-sm)] bg-[var(--primary)] text-white text-[11px] font-bold tracking-wide shadow-xs">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-300"></span>
             </span>
-            <span>LATEST UPDATES</span>
+            <span>UPDATES</span>
           </div>
 
           <span className="text-border hidden sm:inline">|</span>
         </div>
 
-        {/* Center: Dynamic News Content with transition */}
+        {/* Center: Dynamic News Content */}
         <div className="flex-1 min-w-0 flex items-center gap-2 overflow-hidden">
           <span
-            className={`hidden md:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border shrink-0 ${activeItem.color}`}
+            className={`hidden md:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border shrink-0 ${activeItem.color}`}
           >
             {activeItem.category}
           </span>
@@ -136,7 +136,7 @@ export const NewsTicker: React.FC = () => {
           )}
         </div>
 
-        {/* Right: Controls (Prev, Pause/Play, Next, Counter) */}
+        {/* Right: Controls */}
         <div className="flex items-center gap-1 shrink-0">
           <span className="text-[10px] font-mono text-text-muted px-1.5 py-0.5 bg-surface rounded border border-border hidden sm:inline-block">
             {currentIndex + 1}/{updates.length}
@@ -144,7 +144,7 @@ export const NewsTicker: React.FC = () => {
 
           <button
             onClick={handlePrev}
-            className="p-1 rounded text-text-muted hover:text-text hover:bg-surface border border-transparent hover:border-border transition-colors"
+            className="p-1 rounded text-text-muted hover:text-text hover:bg-surface border border-transparent hover:border-border transition-colors cursor-pointer"
             title="Previous update"
             aria-label="Previous update"
           >
@@ -153,7 +153,7 @@ export const NewsTicker: React.FC = () => {
 
           <button
             onClick={() => setIsPaused(!isPaused)}
-            className="p-1 rounded text-text-muted hover:text-[var(--primary)] hover:bg-surface border border-transparent hover:border-border transition-colors"
+            className="p-1 rounded text-text-muted hover:text-[var(--primary)] hover:bg-surface border border-transparent hover:border-border transition-colors cursor-pointer"
             title={isPaused ? 'Resume Scrolling Updates' : 'Pause Updates'}
             aria-label={isPaused ? 'Resume scrolling' : 'Pause scrolling'}
           >
@@ -162,7 +162,7 @@ export const NewsTicker: React.FC = () => {
 
           <button
             onClick={handleNext}
-            className="p-1 rounded text-text-muted hover:text-text hover:bg-surface border border-transparent hover:border-border transition-colors"
+            className="p-1 rounded text-text-muted hover:text-text hover:bg-surface border border-transparent hover:border-border transition-colors cursor-pointer"
             title="Next update"
             aria-label="Next update"
           >
@@ -177,7 +177,6 @@ export const NewsTicker: React.FC = () => {
 export const Breadcrumb: React.FC<{ items?: { label: string; to?: string }[] }> = ({ items }) => {
   const location = useLocation();
 
-  // If custom items not provided, construct from path
   const pathParts = location.pathname.split('/').filter(Boolean);
 
   if (!items && pathParts.length === 0) {
@@ -224,3 +223,4 @@ export const Breadcrumb: React.FC<{ items?: { label: string; to?: string }[] }> 
     </nav>
   );
 };
+

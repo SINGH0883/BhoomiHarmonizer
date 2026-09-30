@@ -23,7 +23,6 @@ export const PublicLayout: React.FC = () => {
       </main>
 
       <GovFooter />
-      <LoginModal />
     </div>
   );
 };
